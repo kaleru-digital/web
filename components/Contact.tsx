@@ -6,6 +6,12 @@ import { site } from "@/lib/site";
 type Status = "idle" | "sending" | "ok" | "error" | "unavailable";
 
 const SERVICES = ["Web estática", "Web con login", "App web o móvil", "Flujo agéntico / automatización", "Aún no lo sé"];
+const CONTACT_CHANNELS = [
+  { name: "Teléfono", value: site.phone.display, href: site.phone.href, example: site.phone.example, type: "phone" },
+  ...site.social
+    .filter((social) => social.href)
+    .map((social) => ({ name: social.name, value: social.handle, href: social.href, example: false, type: "social" })),
+];
 
 export default function Contact() {
   const [status, setStatus] = useState<Status>("idle");
@@ -42,17 +48,53 @@ export default function Contact() {
       <div className="container contact">
         <div className="contact__intro">
           <p className="head__label" data-reveal>
-            <span className="head__index">06</span>Contacto
+            Contacto
           </p>
           <h2 className="head__title" id="contacto-title" data-reveal>
             Cuéntanos qué <em className="serif">necesitas</em>.
           </h2>
           <p className="head__lead" data-reveal>
-            Tu idea, o ese proceso que te quita horas cada semana. Te respondemos en un par de días
-            con una propuesta concreta.
+            Escríbenos por Instagram o TikTok para una consulta rápida, o cuéntanos tu proyecto en el formulario.
           </p>
+          <nav className="contact__socials" aria-label="Canales de contacto" data-reveal>
+            {CONTACT_CHANNELS.map((channel) => {
+              const className = `contact__social-link contact__social-link--${channel.type}${channel.example ? " contact__social-link--example" : ""}`;
+              const content = (
+                <>
+                  <span className="contact__social-copy">
+                    <strong>{channel.name}</strong>
+                    <small>{channel.value}</small>
+                  </span>
+                  {channel.example ? (
+                    <small className="contact__social-note">Ejemplo · aún no activo</small>
+                  ) : (
+                    <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
+                      <path d="M6 14 14 6M6.5 6H14v7.5" />
+                    </svg>
+                  )}
+                </>
+              );
+
+              return channel.href ? (
+                <a
+                  className={className}
+                  href={channel.href}
+                  key={channel.name}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Abrir perfil de ${channel.name} ${channel.value}; se abre en una pestaña nueva`}
+                >
+                  {content}
+                </a>
+              ) : (
+                <div className={className} key={channel.name}>
+                  {content}
+                </div>
+              );
+            })}
+          </nav>
           <p className="contact__mail" data-reveal>
-            O escríbenos a <a href={`mailto:${site.email}`}>{site.email}</a>
+            También puedes escribirnos por email: <a href={`mailto:${site.email}`}>{site.email}</a>
           </p>
         </div>
 

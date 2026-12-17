@@ -9,11 +9,13 @@ export const site = {
   // TODO: sustituir por el email definitivo cuando el dominio esté verificado.
   email: "hola@kaleru.digital",
   location: "España",
+  // Cambia el formato de ejemplo y añade href con el número real antes de activar llamadas.
+  phone: { display: "+34 6XX XXX XXX", href: "", example: true },
   // Deja `href` vacío mientras la cuenta no exista: se mostrará como "Próximamente".
   social: [
-    { name: "Instagram", href: "" },
-    { name: "TikTok", href: "" },
-    { name: "LinkedIn", href: "" },
+    { name: "Instagram", href: "https://www.instagram.com/kalerutech/", handle: "@kalerutech" },
+    { name: "TikTok", href: "https://www.tiktok.com/@kalerutech", handle: "@kalerutech" },
+    { name: "LinkedIn", href: "", handle: "" },
   ],
 } as const;
 
@@ -28,7 +30,6 @@ export const nav = [
 export const services = [
   {
     id: "web",
-    index: "01",
     title: "Webs estáticas",
     line: "Creative Web",
     text: "Webs corporativas y landing pages rápidas, con diseño propio, animaciones con propósito y SEO técnico desde el primer día.",
@@ -36,7 +37,6 @@ export const services = [
   },
   {
     id: "login",
-    index: "02",
     title: "Webs con login",
     line: "Creative Web + Software",
     text: "Áreas privadas, portales de clientes, reservas y paneles con autenticación segura y datos propios.",
@@ -44,7 +44,6 @@ export const services = [
   },
   {
     id: "apps",
-    index: "03",
     title: "Apps web y móviles",
     line: "Apps & Software",
     text: "MVPs, herramientas internas y aplicaciones multiplataforma que pueden crecer contigo sin rehacerlo todo.",
@@ -52,7 +51,6 @@ export const services = [
   },
   {
     id: "agents",
-    index: "04",
     title: "Flujos agénticos",
     line: "AI & Automation",
     text: "Automatizamos procesos reales de tu empresa conectando correo, CRM, calendarios y documentos, con supervisión humana en lo importante.",
