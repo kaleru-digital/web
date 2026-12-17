@@ -6,7 +6,6 @@ export default function Pricing() {
     <section className="section" id="planes" aria-labelledby="planes-title">
       <div className="container">
         <SectionHead
-          index="03"
           label="Planes"
           titleId="planes-title"
           title={

@@ -72,7 +72,6 @@ export default function Process() {
     <section className="section process" id="proceso" ref={root} aria-labelledby="proceso-title">
       <div className="container process__wrap">
         <SectionHead
-          index="04"
           label="Proceso"
           titleId="proceso-title"
           reveal={false}

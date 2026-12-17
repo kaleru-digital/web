@@ -7,7 +7,6 @@ export default function Services() {
     <section className="section" id="servicios" aria-labelledby="servicios-title">
       <div className="container">
         <SectionHead
-          index="01"
           label="Servicios"
           titleId="servicios-title"
           title={
@@ -21,7 +20,6 @@ export default function Services() {
         <Slider label="Servicios" className="services">
           {services.map((s) => (
             <li className="service" key={s.id} data-reveal>
-              <span className="service__index">{s.index}</span>
               <span className="service__line">{s.line}</span>
               <h3 className="service__title">{s.title}</h3>
               <p className="service__text">{s.text}</p>

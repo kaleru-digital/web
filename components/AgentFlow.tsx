@@ -56,7 +56,6 @@ export default function AgentFlow() {
     <section className="section section--ai" id="ia" ref={root} aria-labelledby="ia-title">
       <div className="container">
         <SectionHead
-          index="02"
           label="Flujos agénticos"
           titleId="ia-title"
           title={
@@ -85,9 +84,8 @@ export default function AgentFlow() {
         </ol>
 
         <ul className="guarantees">
-          {GUARANTEES.map((g, i) => (
+          {GUARANTEES.map((g) => (
             <li key={g} data-reveal>
-              <span className="guarantees__n" aria-hidden="true">{String.fromCharCode(97 + i)})</span>
               {g}
             </li>
           ))}
