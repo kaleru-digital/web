@@ -4,6 +4,8 @@ Web del estudio KALERU digital: webs estáticas, webs con login, apps web y móv
 
 **Stack:** Next.js 16 (App Router) · React 19 · TypeScript · GSAP 3 (ScrollTrigger, DrawSVG) · CSS sin frameworks · Vercel.
 
+> **Marco de trabajo con agentes** (convenciones, código limpio, metodología ODD, reglas de git, agentes/skills/hooks): ver [AGENTS.md](AGENTS.md).
+
 ## Desarrollo
 
 ```bash
